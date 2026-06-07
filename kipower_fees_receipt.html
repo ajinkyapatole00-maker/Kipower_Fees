@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KiPower Taekwondo Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--red:#D72B2B;--red-dark:#A51E1E;--red-light:#FDF0F0;--black:#0F0F0F;--gray:#6B6B6B;--gray-light:#F5F5F5;--border:#E3E3E3;--white:#FFFFFF;--green:#1A7A3C;--green-bg:#EAF6EE;--amber:#8A5A00;--amber-bg:#FFF8E6;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#EBEBEB;min-height:100vh;color:var(--black);}
+
+/* LOGIN */
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.login-box{background:var(--white);border-radius:18px;border:1px solid var(--border);width:100%;max-width:420px;overflow:hidden;}
+.login-top{background:var(--black);padding:28px 32px 24px;text-align:center;}
+.login-logo{width:54px;height:54px;background:var(--red);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+.login-logo svg{width:28px;height:28px;fill:white;}
+.login-title{font-family:'Bebas Neue',sans-serif;font-size:24px;color:white;letter-spacing:1.5px;}
+.login-sub{font-size:11px;color:var(--red);letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;}
+.login-body{padding:28px 32px;}
+.role-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
+.role-btn{padding:14px 10px;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;background:var(--white);color:var(--gray);text-align:center;transition:all .15s;}
+.role-btn .r-icon{font-size:22px;display:block;margin-bottom:5px;}
+.role-btn.active{border-color:var(--red);background:var(--red-light);color:var(--red);}
+.lfield{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.lfield label{font-size:12px;font-weight:500;color:var(--gray);}
+.lfield input{font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;background:var(--gray-light);color:var(--black);outline:none;transition:border-color .15s;}
+.lfield input:focus{border-color:var(--red);background:var(--white);}
+.btn-login{width:100%;background:var(--red);color:white;border:none;border-radius:9px;padding:12px;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;margin-top:4px;transition:background .15s;}
+.btn-login:hover{background:var(--red-dark);}
+.login-err{background:#FFF0F0;border:1px solid #FFBDBD;border-radius:8px;padding:9px 13px;font-size:13px;color:var(--red-dark);margin-bottom:12px;display:none;}
+
+/* APP */
+.app{display:none;}
+.topbar{background:var(--black);position:sticky;top:0;z-index:200;}
+.topbar-inner{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;}
+.tlogo{width:38px;height:38px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tlogo svg{width:20px;height:20px;fill:white;}
+.tacademy{font-family:'Bebas Neue',sans-serif;font-size:19px;color:white;letter-spacing:1px;line-height:1;}
+.tsub{font-size:10px;color:#888;letter-spacing:1.5px;text-transform:uppercase;}
+.tbadge{background:var(--red);color:white;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px;margin-left:8px;}
+.tbadge.teacher{background:#444;}
+.tuser{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.tuser-name{font-size:13px;color:#ccc;}
+.btn-logout{background:none;border:1px solid #444;border-radius:7px;padding:6px 12px;font-size:12px;font-family:'DM Sans',sans-serif;color:#aaa;cursor:pointer;}
+.btn-logout:hover{border-color:#888;color:white;}
+
+/* LIVE INDICATOR */
+.live-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;margin-right:5px;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.live-badge{display:flex;align-items:center;font-size:11px;color:#22c55e;font-weight:500;}
+
+.page{max-width:1100px;margin:0 auto;padding:24px 16px 60px;}
+.tabs{display:flex;gap:4px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:4px;margin-bottom:22px;width:fit-content;}
+.tab{padding:8px 18px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;color:var(--gray);border:none;background:none;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.tab.active{background:var(--red);color:white;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-bottom:24px;}
+.stat-card{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:16px 18px;transition:border-color .3s;}
+.stat-label{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--gray);margin-bottom:8px;}
+.stat-val{font-size:24px;font-weight:600;color:var(--black);line-height:1;transition:all .3s;}
+.stat-sub{font-size:12px;color:var(--gray);margin-top:4px;}
+.stat-card.highlight{border-color:var(--red);background:var(--red-light);}
+.stat-card.highlight .stat-val{color:var(--red);}
+.stat-card.updated{border-color:#22c55e !important;}
+
+/* FILTER */
+.filter-bar{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;}
+.fgroup{display:flex;flex-direction:column;gap:4px;}
+.fgroup label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--gray);}
+.fgroup select,.fgroup input[type=date]{font-family:'DM Sans',sans-serif;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--gray-light);color:var(--black);outline:none;}
+.fgroup select:focus,.fgroup input:focus{border-color:var(--red);}
+.btn-clear{background:none;border:1px solid var(--border);border-radius:8px;padding:7px 13px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--gray);cursor:pointer;}
+.btn-clear:hover{border-color:var(--red);color:var(--red);}
+.btn-export-sm{background:var(--red);color:white;border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px;}
+.btn-export-sm:hover{background:var(--red-dark);}
+.filter-result{width:100%;font-size:13px;color:var(--gray);padding-top:6px;border-top:1px solid var(--border);margin-top:2px;}
+.filter-result strong{color:var(--black);}
+
+/* TABLE */
+.table-card{background:var(--white);border-radius:12px;border:1px solid var(--border);overflow:hidden;}
+.table-head-row{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.table-head-row h3{font-size:14px;font-weight:600;}
+.tcount{background:var(--red-light);color:var(--red);font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;}
+.twrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{background:var(--gray-light);padding:9px 13px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);transition:background .2s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr.new-row{background:#f0fdf4;}
+tbody td{padding:9px 13px;white-space:nowrap;}
+.bd{background:var(--green-bg);color:var(--green);font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;}
+.bp{background:var(--amber-bg);color:var(--amber);font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;}
+.action-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:4px 9px;font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;color:var(--gray);margin-right:3px;}
+.action-btn:hover{border-color:var(--red);color:var(--red);}
+.empty-row td{text-align:center;padding:28px;color:var(--gray);}
+
+/* FORM */
+.form-layout{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;}
+.form-card{background:var(--white);border-radius:14px;border:1px solid var(--border);overflow:hidden;}
+.form-card-hd{background:var(--red);padding:16px 22px;display:flex;align-items:center;gap:10px;}
+.form-card-hd h2{font-family:'Bebas Neue',sans-serif;font-size:19px;color:white;letter-spacing:1px;}
+.form-body{padding:22px;}
+.sec-lbl{font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--gray);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.fg{margin-bottom:18px;}
+.fr{display:grid;gap:11px;margin-bottom:11px;}
+.fr.c2{grid-template-columns:1fr 1fr;}
+.field{display:flex;flex-direction:column;gap:4px;}
+.field label{font-size:12px;font-weight:500;color:var(--gray);}
+.req{color:var(--red);}
+.field input,.field select{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--black);background:var(--gray-light);border:1.5px solid transparent;border-radius:8px;padding:9px 11px;outline:none;transition:border-color .15s,background .15s;width:100%;}
+.field input:focus,.field select:focus{border-color:var(--red);background:var(--white);}
+.chip-grp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.chip{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;background:var(--white);color:var(--gray);transition:all .15s;}
+.chip:hover{border-color:var(--red);color:var(--red);}
+.chip.active{background:var(--red-light);border-color:var(--red);color:var(--red);font-weight:500;}
+.btn-submit{width:100%;background:var(--red);color:white;border:none;border-radius:9px;padding:12px;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;margin-top:6px;transition:background .15s;}
+.btn-submit:hover{background:var(--red-dark);}
+.err-box{background:#FFF0F0;border:1px solid #FFBDBD;border-radius:8px;padding:9px 13px;font-size:13px;color:var(--red-dark);margin-bottom:10px;display:none;}
+.success-box{background:var(--green-bg);border:1px solid #86efac;border-radius:8px;padding:9px 13px;font-size:13px;color:var(--green);margin-bottom:10px;display:none;}
+
+/* RECEIPT */
+.right-panel{display:flex;flex-direction:column;gap:14px;}
+.receipt-card{background:var(--white);border-radius:14px;border:1px solid var(--border);overflow:hidden;}
+.r-hd{background:var(--black);padding:14px 18px;text-align:center;}
+.r-acad{font-family:'Bebas Neue',sans-serif;font-size:16px;color:white;letter-spacing:1.5px;}
+.r-sub2{font-size:9px;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.r-body{padding:16px 18px;}
+.r-no{display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--border);}
+.r-row{display:flex;justify-content:space-between;padding:3px 0;font-size:13px;}
+.r-row .rl{color:var(--gray);}
+.r-row .rv{font-weight:500;text-align:right;max-width:55%;}
+.r-div{border:none;border-top:1px dashed var(--border);margin:8px 0;}
+.r-total{display:flex;justify-content:space-between;align-items:center;padding-top:8px;}
+.r-total .rl{font-size:13px;font-weight:600;}
+.r-total .rv{font-size:20px;font-weight:600;color:var(--red);}
+.r-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:3px 11px;border-radius:99px;margin-top:10px;}
+.r-badge.paid{background:var(--green-bg);color:var(--green);}
+.r-badge.pending{background:var(--amber-bg);color:var(--amber);}
+.r-empty{padding:36px 18px;text-align:center;color:var(--gray);font-size:13px;}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#25D366;color:white;border:none;border-radius:9px;padding:11px;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;transition:background .15s;}
+.btn-wa:hover{background:#1db954;}
+.btn-wa svg{width:17px;height:17px;fill:white;flex-shrink:0;}
+
+/* EDIT MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--white);border-radius:14px;width:100%;max-width:500px;overflow:hidden;max-height:90vh;overflow-y:auto;}
+.modal-hd{background:var(--black);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;}
+.modal-hd h3{font-family:'Bebas Neue',sans-serif;font-size:18px;color:white;letter-spacing:1px;}
+.modal-close{background:none;border:none;color:#888;font-size:22px;cursor:pointer;line-height:1;}
+.modal-close:hover{color:white;}
+.modal-body{padding:20px;}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;}
+.btn-save{background:var(--red);color:white;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;}
+.btn-cancel{background:none;border:1px solid var(--border);border-radius:8px;padding:9px 16px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;color:var(--gray);}
+
+@media(max-width:720px){.form-layout{grid-template-columns:1fr;}.fr.c2{grid-template-columns:1fr;}.stats-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-top">
+      <div class="login-logo"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/></svg></div>
+      <div class="login-title">KiPower Taekwondo Academy</div>
+      <div class="login-sub">Fees Management System</div>
+    </div>
+    <div class="login-body">
+      <div class="role-pick">
+        <button class="role-btn active" id="roleAdmin" onclick="setRole('admin')">
+          <span class="r-icon">🛡️</span>Admin Login
+        </button>
+        <button class="role-btn" id="roleTeacher" onclick="setRole('teacher')">
+          <span class="r-icon">👨‍🏫</span>Teacher Login
+        </button>
+      </div>
+      <div class="lfield"><label>Username</label><input id="loginUser" type="text" placeholder="Enter username" autocomplete="off"/></div>
+      <div class="lfield"><label>Password</label><input id="loginPass" type="password" placeholder="Enter password" /></div>
+      <div class="login-err" id="loginErr">❌ Invalid username or password</div>
+      <button class="btn-login" onclick="doLogin()">Login →</button>
+
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="appScreen">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="tlogo"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/></svg></div>
+      <div>
+        <div class="tacademy">KiPower Taekwondo Academy</div>
+        <div class="tsub">Fees Management</div>
+      </div>
+      <span class="tbadge" id="roleBadge">ADMIN</span>
+      <div class="tuser">
+        <div class="live-badge" id="liveBadge" style="display:none"><span class="live-dot"></span>Live</div>
+        <span class="tuser-name" id="topUserName"></span>
+        <button class="btn-logout" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="tabs" id="adminTabs" style="display:none">
+      <button class="tab active" onclick="showTab('dashboard')" id="tabBtnDashboard">📊 Dashboard</button>
+      <button class="tab" onclick="showTab('entries')" id="tabBtnEntries">📋 All Entries</button>
+      <button class="tab" onclick="showTab('form')" id="tabBtnForm">➕ Add Entry</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="tabDashboard">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="filter-bar">
+        <div class="fgroup"><label>Fees Type</label>
+          <select id="fType" onchange="applyFilter()">
+            <option value="">All Types</option>
+            <option>Monthly Fees</option><option>Exam Fees</option><option>Tournament Fees</option>
+          </select>
+        </div>
+        <div class="fgroup"><label>Payment Method</label>
+          <select id="fMode" onchange="applyFilter()">
+            <option value="">All Methods</option>
+            <option>Cash</option><option>Online</option><option>UPI</option>
+          </select>
+        </div>
+        <div class="fgroup"><label>Status</label>
+          <select id="fStatus" onchange="applyFilter()">
+            <option value="">All Status</option>
+            <option>Paid</option><option>Pending</option>
+          </select>
+        </div>
+        <div class="fgroup"><label>Branch</label>
+          <select id="fBranch" onchange="applyFilter()"><option value="">All Branches</option></select>
+        </div>
+        <div class="fgroup"><label>From Date</label><input type="date" id="fFrom" onchange="applyFilter()"/></div>
+        <div class="fgroup"><label>To Date</label><input type="date" id="fTo" onchange="applyFilter()"/></div>
+        <button class="btn-clear" onclick="clearFilter()">✕ Clear</button>
+        <button class="btn-export-sm" onclick="exportExcel()">⬇ Export Excel</button>
+        <div class="filter-result" id="filterResult" style="display:none"></div>
+      </div>
+      <div class="table-card">
+        <div class="table-head-row">
+          <h3>Fee Records</h3>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="live-badge"><span class="live-dot"></span>Auto-updating</div>
+            <span class="tcount" id="dashTcount">0 records</span>
+          </div>
+        </div>
+        <div class="twrap">
+          <table><thead><tr>
+            <th>#</th><th>Receipt No</th><th>Student</th><th>Branch</th>
+            <th>Parent</th><th>WhatsApp</th><th>Fees Type</th>
+            <th>Amount</th><th>Date</th><th>Method</th><th>Status</th><th>Ref</th><th>Actions</th>
+          </tr></thead><tbody id="dashTableBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL ENTRIES -->
+    <div id="tabEntries" style="display:none">
+      <div class="table-card">
+        <div class="table-head-row">
+          <h3>All Entries</h3>
+          <span class="tcount" id="allTcount">0</span>
+        </div>
+        <div class="twrap">
+          <table><thead><tr>
+            <th>#</th><th>Receipt No</th><th>Student</th><th>Branch</th>
+            <th>Parent</th><th>WhatsApp</th><th>Fees Type</th>
+            <th>Amount</th><th>Date</th><th>Method</th><th>Status</th><th>Ref</th><th>Actions</th>
+          </tr></thead><tbody id="allTableBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div id="tabForm">
+      <div class="form-layout">
+        <div class="form-card">
+          <div class="form-card-hd">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+            <h2>New Fees Entry</h2>
+          </div>
+          <div class="form-body">
+            <div class="fg">
+              <p class="sec-lbl">Student Information</p>
+              <div class="fr c2">
+                <div class="field"><label>Student Name <span class="req">*</span></label><input id="sName" type="text" placeholder="Full name"/></div>
+                <div class="field"><label>Branch <span class="req">*</span></label><input id="sBranch" type="text" placeholder="e.g. Pimpri, Chinchwad"/></div>
+              </div>
+            </div>
+            <div class="fg">
+              <p class="sec-lbl">Parent / Guardian</p>
+              <div class="fr c2">
+                <div class="field"><label>Parent's Name <span class="req">*</span></label><input id="pName" type="text" placeholder="Parent full name"/></div>
+                <div class="field"><label>WhatsApp Number <span class="req">*</span></label><input id="pPhone" type="tel" placeholder="91XXXXXXXXXX"/></div>
+              </div>
+            </div>
+            <div class="fg">
+              <p class="sec-lbl">Fees Details</p>
+              <label style="font-size:12px;font-weight:500;color:var(--gray);display:block;margin-bottom:7px">Fees Type <span class="req">*</span></label>
+              <div class="chip-grp" id="feeChips">
+                <button class="chip" data-val="Monthly Fees" onclick="selChip(this,'feeChips')">🥋 Monthly Fees</button>
+                <button class="chip" data-val="Exam Fees" onclick="selChip(this,'feeChips')">📋 Exam Fees</button>
+                <button class="chip" data-val="Tournament Fees" onclick="selChip(this,'feeChips')">🏆 Tournament Fees</button>
+              </div>
+              <div class="fr c2">
+                <div class="field"><label>Amount (₹) <span class="req">*</span></label><input id="feeAmt" type="number" placeholder="0" min="1"/></div>
+                <div class="field"><label>Payment Date <span class="req">*</span></label><input id="payDate" type="date"/></div>
+              </div>
+            </div>
+            <div class="fg">
+              <p class="sec-lbl">Payment Method</p>
+              <div class="chip-grp" id="modeChips">
+                <button class="chip" data-val="Cash" onclick="selChip(this,'modeChips')">💵 Cash</button>
+                <button class="chip" data-val="Online" onclick="selChip(this,'modeChips')">🌐 Online</button>
+                <button class="chip" data-val="UPI" onclick="selChip(this,'modeChips')">📱 UPI</button>
+              </div>
+              <div class="fr c2">
+                <div class="field"><label>Payment Status <span class="req">*</span></label>
+                  <select id="payStatus"><option value="Paid">Paid ✓</option><option value="Pending">Pending ⏳</option></select>
+                </div>
+                <div class="field"><label>Reference / TXN No</label><input id="txnRef" type="text" placeholder="Optional"/></div>
+              </div>
+            </div>
+            <div class="success-box" id="successBox"></div>
+            <div class="err-box" id="errBox"></div>
+            <button class="btn-submit" onclick="submitEntry()">Generate Receipt &amp; Save Entry</button>
+          </div>
+        </div>
+
+        <div class="right-panel">
+          <div class="receipt-card">
+            <div class="r-hd"><div class="r-acad">KiPower Taekwondo Academy</div><div class="r-sub2">Official Fees Receipt</div></div>
+            <div id="receiptBody"><div class="r-empty">📄<br><br>Fill the form and click<br>"Generate Receipt"</div></div>
+          </div>
+          <button class="btn-wa" id="waBtn" style="display:none" onclick="sendWA()">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Send Receipt on WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-bg" id="editModal">
+  <div class="modal">
+    <div class="modal-hd"><h3>Edit Entry</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="fr c2" style="margin-bottom:11px">
+        <div class="field"><label>Student Name</label><input id="e_sName" type="text"/></div>
+        <div class="field"><label>Branch</label><input id="e_sBranch" type="text"/></div>
+      </div>
+      <div class="fr c2" style="margin-bottom:11px">
+        <div class="field"><label>Parent Name</label><input id="e_pName" type="text"/></div>
+        <div class="field"><label>WhatsApp</label><input id="e_pPhone" type="tel"/></div>
+      </div>
+      <div class="fr c2" style="margin-bottom:11px">
+        <div class="field"><label>Fees Type</label>
+          <select id="e_feeType"><option>Monthly Fees</option><option>Exam Fees</option><option>Tournament Fees</option></select>
+        </div>
+        <div class="field"><label>Amount (₹)</label><input id="e_amt" type="number"/></div>
+      </div>
+      <div class="fr c2" style="margin-bottom:11px">
+        <div class="field"><label>Payment Date</label><input id="e_date" type="date"/></div>
+        <div class="field"><label>Payment Method</label>
+          <select id="e_mode"><option>Cash</option><option>Online</option><option>UPI</option></select>
+        </div>
+      </div>
+      <div class="fr c2">
+        <div class="field"><label>Status</label>
+          <select id="e_status"><option>Paid</option><option>Pending</option></select>
+        </div>
+        <div class="field"><label>Ref / TXN No</label><input id="e_ref" type="text"/></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── SHARED STATE ─────────────────────────────────────────────────────────────
+// Single source of truth — both teacher and admin views read from here
+var entries = [];
+var lastEntry = null;
+var editIdx = -1;
+var currentRole = null;
+var currentTab = 'dashboard';
+
+// ── CREDENTIALS ──────────────────────────────────────────────────────────────
+var USERS = {
+  admin:   { pass: 'kipower@123', role: 'admin',   display: 'Admin' },
+  teacher: { pass: 'teach@123',   role: 'teacher',  display: 'Teacher' }
+};
+
+// ── LOGIN ─────────────────────────────────────────────────────────────────────
+function setRole(r) {
+  document.getElementById('roleAdmin').classList.toggle('active', r === 'admin');
+  document.getElementById('roleTeacher').classList.toggle('active', r === 'teacher');
+}
+function getSelectedRole() {
+  return document.getElementById('roleAdmin').classList.contains('active') ? 'admin' : 'teacher';
+}
+function doLogin() {
+  var user = document.getElementById('loginUser').value.trim().toLowerCase();
+  var pass = document.getElementById('loginPass').value;
+  var role = getSelectedRole();
+  var u = USERS[user];
+  if (!u || u.pass !== pass || u.role !== role) {
+    var el = document.getElementById('loginErr');
+    el.style.display = 'block';
+    setTimeout(function(){ el.style.display='none'; }, 2500);
+    return;
+  }
+  currentRole = role;
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'block';
+  document.getElementById('roleBadge').textContent = role.toUpperCase();
+  document.getElementById('roleBadge').className = 'tbadge' + (role === 'teacher' ? ' teacher' : '');
+  document.getElementById('topUserName').textContent = u.display;
+  document.getElementById('payDate').valueAsDate = new Date();
+
+  if (role === 'admin') {
+    document.getElementById('adminTabs').style.display = 'flex';
+    document.getElementById('liveBadge').style.display = 'flex';
+    // Load all records from Google Sheet first, then show dashboard
+    loadFromSheet(function() { showTab('dashboard'); });
+  } else {
+    document.getElementById('adminTabs').style.display = 'none';
+    document.getElementById('liveBadge').style.display = 'none';
+    hideAllTabs();
+    document.getElementById('tabForm').style.display = 'block';
+  }
+}
+function doLogout() {
+  currentRole = null;
+  document.getElementById('appScreen').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+}
+document.getElementById('loginPass').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+
+// ── TABS ──────────────────────────────────────────────────────────────────────
+function hideAllTabs() {
+  ['tabDashboard','tabEntries','tabForm'].forEach(function(id){
+    document.getElementById(id).style.display = 'none';
+  });
+}
+function showTab(t) {
+  currentTab = t;
+  hideAllTabs();
+  document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); });
+  var btnMap = {dashboard:'tabBtnDashboard', entries:'tabBtnEntries', form:'tabBtnForm'};
+  if (document.getElementById(btnMap[t])) document.getElementById(btnMap[t]).classList.add('active');
+  var tabMap = {dashboard:'tabDashboard', entries:'tabEntries', form:'tabForm'};
+  document.getElementById(tabMap[t]).style.display = 'block';
+  if (t === 'dashboard') { renderStats(); applyFilter(); }
+  if (t === 'entries')   { renderAllTable(); }
+  if (t === 'form')      { document.getElementById('payDate').valueAsDate = new Date(); }
+}
+
+// ── CHIPS ─────────────────────────────────────────────────────────────────────
+function selChip(el, gid) {
+  document.querySelectorAll('#'+gid+' .chip').forEach(function(c){ c.classList.remove('active'); });
+  el.classList.add('active');
+}
+function getChip(gid) {
+  var a = document.querySelector('#'+gid+' .chip.active');
+  return a ? a.dataset.val : '';
+}
+
+// ── STATS (real-time) ─────────────────────────────────────────────────────────
+function renderStats() {
+  var paid     = entries.filter(function(e){ return e.status === 'Paid'; });
+  var pending  = entries.filter(function(e){ return e.status === 'Pending'; });
+  var totalAmt  = paid.reduce(function(s,e){ return s+e.amt; }, 0);
+  var cashAmt   = paid.filter(function(e){ return e.mode==='Cash'; }).reduce(function(s,e){ return s+e.amt; },0);
+  var onlineAmt = paid.filter(function(e){ return e.mode==='Online'; }).reduce(function(s,e){ return s+e.amt; },0);
+  var upiAmt    = paid.filter(function(e){ return e.mode==='UPI'; }).reduce(function(s,e){ return s+e.amt; },0);
+  var pendAmt   = pending.reduce(function(s,e){ return s+e.amt; },0);
+
+  document.getElementById('statsGrid').innerHTML =
+    statCard(true,  'Total Paid Amount',  '₹'+totalAmt.toLocaleString('en-IN'),  paid.length+' paid entries') +
+    statCard(false, 'Cash Collected',     '₹'+cashAmt.toLocaleString('en-IN'),   paid.filter(function(e){return e.mode==='Cash';}).length+' entries') +
+    statCard(false, 'Online Received',    '₹'+onlineAmt.toLocaleString('en-IN'), paid.filter(function(e){return e.mode==='Online';}).length+' entries') +
+    statCard(false, 'UPI Received',       '₹'+upiAmt.toLocaleString('en-IN'),    paid.filter(function(e){return e.mode==='UPI';}).length+' entries') +
+    statCard(false, 'Pending Amount',     '₹'+pendAmt.toLocaleString('en-IN'),   pending.length+' pending') +
+    statCard(false, 'Total Entries',      entries.length, 'all records');
+
+  // flash green border on stat cards to show update
+  document.querySelectorAll('.stat-card').forEach(function(c){
+    c.classList.add('updated');
+    setTimeout(function(){ c.classList.remove('updated'); }, 800);
+  });
+}
+function statCard(hl, label, val, sub) {
+  return '<div class="stat-card'+(hl?' highlight':'')+'"><div class="stat-label">'+label+'</div><div class="stat-val">'+val+'</div><div class="stat-sub">'+sub+'</div></div>';
+}
+
+// ── FILTER ────────────────────────────────────────────────────────────────────
+function applyFilter() {
+  var ft  = document.getElementById('fType').value;
+  var fm  = document.getElementById('fMode').value;
+  var fs  = document.getElementById('fStatus').value;
+  var fb  = document.getElementById('fBranch').value;
+  var ff  = document.getElementById('fFrom').value;
+  var ft2 = document.getElementById('fTo').value;
+
+  var list = entries.filter(function(e){
+    if (ft  && e.feeType  !== ft)  return false;
+    if (fm  && e.mode     !== fm)  return false;
+    if (fs  && e.status   !== fs)  return false;
+    if (fb  && e.sBranch  !== fb)  return false;
+    if (ff  && e.rawDate  <  ff)   return false;
+    if (ft2 && e.rawDate  >  ft2)  return false;
+    return true;
+  });
+
+  renderDashTable(list);
+
+  var paidTotal = list.filter(function(e){ return e.status==='Paid'; }).reduce(function(s,e){ return s+e.amt; },0);
+  var hasFilter = ft||fm||fs||fb||ff||ft2;
+  var fr = document.getElementById('filterResult');
+  if (hasFilter) {
+    fr.style.display = 'block';
+    fr.innerHTML = 'Showing <strong>'+list.length+'</strong> records &nbsp;|&nbsp; Paid Total: <strong>₹'+paidTotal.toLocaleString('en-IN')+'</strong>';
+  } else {
+    fr.style.display = 'none';
+  }
+}
+function clearFilter() {
+  ['fType','fMode','fStatus','fBranch'].forEach(function(id){ document.getElementById(id).value=''; });
+  document.getElementById('fFrom').value = '';
+  document.getElementById('fTo').value   = '';
+  applyFilter();
+}
+function updateBranchFilter() {
+  var branches = [];
+  entries.forEach(function(e){ if (branches.indexOf(e.sBranch) < 0) branches.push(e.sBranch); });
+  branches.sort();
+  var sel = document.getElementById('fBranch');
+  var cur = sel.value;
+  sel.innerHTML = '<option value="">All Branches</option>' +
+    branches.map(function(b){ return '<option'+(b===cur?' selected':'')+'>'+b+'</option>'; }).join('');
+}
+
+// ── TABLES ────────────────────────────────────────────────────────────────────
+function renderDashTable(list) {
+  document.getElementById('dashTcount').textContent = list.length + ' records';
+  if (!list.length) {
+    document.getElementById('dashTableBody').innerHTML = '<tr class="empty-row"><td colspan="13">No records found</td></tr>';
+    return;
+  }
+  document.getElementById('dashTableBody').innerHTML = list.map(function(e,i){
+    return rowHTML(e, i+1, true, i===0 && list.length === entries.length);
+  }).join('');
+}
+function renderAllTable() {
+  document.getElementById('allTcount').textContent = entries.length;
+  if (!entries.length) {
+    document.getElementById('allTableBody').innerHTML = '<tr class="empty-row"><td colspan="13">No entries yet</td></tr>';
+    return;
+  }
+  document.getElementById('allTableBody').innerHTML = entries.map(function(e,i){
+    return rowHTML(e, i+1, true, false);
+  }).join('');
+}
+function rowHTML(e, n, isAdmin, isNew) {
+  var badge = e.status==='Paid' ? '<span class="bd">Paid</span>' : '<span class="bp">Pending</span>';
+  var idx   = entries.indexOf(e);
+  var acts  = (isAdmin && currentRole==='admin')
+    ? '<td><button class="action-btn" onclick="openEdit('+idx+')">✏ Edit</button><button class="action-btn" onclick="delEntry('+idx+')">🗑 Del</button></td>'
+    : '<td>—</td>';
+  return '<tr'+(isNew?' class="new-row"':'')+'>'
+    +'<td>'+n+'</td><td><strong>'+e.rno+'</strong></td><td>'+e.sName+'</td><td>'+e.sBranch+'</td>'
+    +'<td>'+e.pName+'</td><td>'+e.pPhone+'</td><td>'+e.feeType+'</td>'
+    +'<td><strong>₹'+e.amt.toLocaleString('en-IN')+'</strong></td>'
+    +'<td>'+e.dateStr+'</td><td>'+e.mode+'</td><td>'+badge+'</td>'
+    +'<td>'+(e.txnRef||'—')+'</td>'+acts+'</tr>';
+}
+
+// ── SUBMIT ────────────────────────────────────────────────────────────────────
+function showErr(msg) {
+  var el = document.getElementById('errBox');
+  el.textContent = '⚠ ' + msg;
+  el.style.display = 'block';
+  setTimeout(function(){ el.style.display='none'; }, 3000);
+}
+function showSuccess(msg) {
+  var el = document.getElementById('successBox');
+  el.textContent = '✓ ' + msg;
+  el.style.display = 'block';
+  setTimeout(function(){ el.style.display='none'; }, 3000);
+}
+
+// ── GOOGLE SHEET API URL ──────────────────────────────────────────────────────
+var SHEET_URL = 'https://script.google.com/macros/s/AKfycby-XdzGm5tJ9cou-U3zZH6E2cdc2MzUqACw1-0aB1zG-_fZfikQOAeo7nev4EgSlobRVg/exec';
+
+// ── LOAD ALL DATA FROM SHEET ON LOGIN ────────────────────────────────────────
+var _loadCallback = null;
+
+window.kipowerReadCallback = function(res) {
+  var old = document.getElementById('_kp_read');
+  if (old) old.parentNode.removeChild(old);
+
+  if (res && res.success && res.rows) {
+    // merge: keep locally added entries (not yet in sheet), add sheet rows
+    var sheetRnos = res.rows.map(function(r){ return r.rno; });
+    var localOnly = entries.filter(function(e){ return sheetRnos.indexOf(e.rno) < 0; });
+    // sheet rows come oldest first — reverse so newest is first
+    var sheetRows = res.rows.reverse();
+    entries = localOnly.concat(sheetRows);
+    liveUpdate();
+  }
+
+  if (typeof _loadCallback === 'function') {
+    _loadCallback();
+    _loadCallback = null;
+  }
+};
+
+function loadFromSheet(cb) {
+  _loadCallback = cb || null;
+
+  // Show loading state
+  document.getElementById('statsGrid').innerHTML =
+    '<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--gray);font-size:14px;">⏳ Loading records from Google Sheet...</div>';
+
+  var s = document.getElementById('_kp_read');
+  if (s) s.parentNode.removeChild(s);
+
+  var el = document.createElement('script');
+  el.id  = '_kp_read';
+  el.src = SHEET_URL + '?action=read&callback=kipowerReadCallback&t=' + Date.now();
+  document.body.appendChild(el);
+
+  // Fallback if no response in 8 seconds
+  setTimeout(function() {
+    if (typeof _loadCallback === 'function') {
+      _loadCallback();
+      _loadCallback = null;
+    }
+  }, 8000);
+}
+
+function submitEntry() {
+  var sName   = document.getElementById('sName').value.trim();
+  var sBranch = document.getElementById('sBranch').value.trim();
+  var pName   = document.getElementById('pName').value.trim();
+  var pPhone  = document.getElementById('pPhone').value.trim();
+  var feeType = getChip('feeChips');
+  var rawAmt  = document.getElementById('feeAmt').value.trim();
+  var payDate = document.getElementById('payDate').value;
+  var mode    = getChip('modeChips');
+  var status  = document.getElementById('payStatus').value;
+  var txnRef  = document.getElementById('txnRef').value.trim();
+
+  if (!sName)                           return showErr('Please enter Student Name');
+  if (!sBranch)                         return showErr('Please enter Branch');
+  if (!pName)                           return showErr("Please enter Parent's Name");
+  if (!pPhone)                          return showErr('Please enter WhatsApp Number');
+  if (!feeType)                         return showErr('Please select Fees Type');
+  if (!rawAmt || parseFloat(rawAmt)<=0) return showErr('Please enter a valid Amount');
+  if (!payDate)                         return showErr('Please select Payment Date');
+  if (!mode)                            return showErr('Please select Payment Method');
+
+  var rno     = 'KTP' + Date.now().toString().slice(-7);
+  var dateStr = new Date(payDate).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  var amt     = parseFloat(rawAmt);
+
+  var entry = {
+    rno: rno, sName: sName, sBranch: sBranch, pName: pName, pPhone: pPhone,
+    feeType: feeType, amt: amt, dateStr: dateStr, rawDate: payDate,
+    mode: mode, status: status, txnRef: txnRef,
+    submittedBy: currentRole === 'admin' ? 'Admin' : 'Teacher'
+  };
+
+  // ── 1. Local update instantly ──
+  entries.unshift(entry);
+  lastEntry = entry;
+  liveUpdate();
+  renderReceipt(entry);
+  document.getElementById('waBtn').style.display = 'flex';
+  resetForm();
+
+  // ── 2. Save to Google Sheet ──
+  if (!SHEET_URL || SHEET_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+    showSuccess('Receipt generated! (Google Sheet URL not set yet)');
+    return;
+  }
+
+  saveToSheet(entry);
+}
+
+// JSONP approach — injects a <script> tag which bypasses CORS completely.
+// Apps Script returns:  kipowerCallback({"success":true,...})
+// which the browser executes, calling our function below.
+var _jsonpTimer = null;
+
+window.kipowerCallback = function(res) {
+  if (_jsonpTimer) clearTimeout(_jsonpTimer);
+  // clean up script tag
+  var old = document.getElementById('_kp_jsonp');
+  if (old) old.parentNode.removeChild(old);
+  if (res && res.success) {
+    showSuccess('✓ Saved to Google Sheet! (Row ' + res.savedRow + ')');
+  } else {
+    showSuccess('⚠ Sheet error: ' + (res && res.error ? res.error : 'unknown'));
+  }
+};
+
+function saveToSheet(entry) {
+  showSaving();
+
+  var params = [
+    'callback=kipowerCallback',
+    'rno='         + encodeURIComponent(entry.rno),
+    'sName='       + encodeURIComponent(entry.sName),
+    'sBranch='     + encodeURIComponent(entry.sBranch),
+    'pName='       + encodeURIComponent(entry.pName),
+    'pPhone='      + encodeURIComponent(entry.pPhone),
+    'feeType='     + encodeURIComponent(entry.feeType),
+    'amt='         + encodeURIComponent(entry.amt),
+    'dateStr='     + encodeURIComponent(entry.dateStr),
+    'mode='        + encodeURIComponent(entry.mode),
+    'status='      + encodeURIComponent(entry.status),
+    'txnRef='      + encodeURIComponent(entry.txnRef || ''),
+    'submittedBy=' + encodeURIComponent(entry.submittedBy)
+  ].join('&');
+
+  // Remove old script tag if any
+  var old = document.getElementById('_kp_jsonp');
+  if (old) old.parentNode.removeChild(old);
+
+  // Inject new script tag — browser fetches URL, Apps Script returns JS
+  var s = document.createElement('script');
+  s.id  = '_kp_jsonp';
+  s.src = SHEET_URL + '?' + params;
+  document.body.appendChild(s);
+
+  // Timeout fallback if callback never fires (network issue)
+  _jsonpTimer = setTimeout(function() {
+    showSuccess('⚠ Could not confirm — check internet or Sheet URL.');
+  }, 10000);
+}
+
+function showSaving() {
+  var el = document.getElementById('successBox');
+  el.textContent = '⏳ Saving to Google Sheet...';
+  el.style.display = 'block';
+}
+
+// Called every time entries changes — always refreshes admin data instantly
+// (works even when teacher submits — shared entries[] array is the source of truth)
+function liveUpdate() {
+  updateBranchFilter();
+  // always update — admin may be on dashboard while teacher submits
+  renderStats();
+  applyFilter();
+  renderAllTable();
+}
+
+// ── RECEIPT ───────────────────────────────────────────────────────────────────
+function renderReceipt(e) {
+  var bc = e.status==='Paid' ? 'paid' : 'pending';
+  var bi = e.status==='Paid' ? '✓'   : '⏳';
+  document.getElementById('receiptBody').innerHTML =
+    '<div class="r-body">'
+    +'<div class="r-no"><span>Receipt: <strong>'+e.rno+'</strong></span><span>'+e.dateStr+'</span></div>'
+    +'<div class="r-row"><span class="rl">Student</span><span class="rv">'+e.sName+'</span></div>'
+    +'<div class="r-row"><span class="rl">Branch</span><span class="rv">'+e.sBranch+'</span></div>'
+    +'<div class="r-row"><span class="rl">Parent</span><span class="rv">'+e.pName+'</span></div>'
+    +'<div class="r-row"><span class="rl">WhatsApp</span><span class="rv">'+e.pPhone+'</span></div>'
+    +'<hr class="r-div">'
+    +'<div class="r-row"><span class="rl">Fees Type</span><span class="rv">'+e.feeType+'</span></div>'
+    +'<div class="r-row"><span class="rl">Method</span><span class="rv">'+e.mode+'</span></div>'
+    +(e.txnRef ? '<div class="r-row"><span class="rl">Ref No</span><span class="rv">'+e.txnRef+'</span></div>' : '')
+    +'<div class="r-total"><span class="rl">Total Amount</span><span class="rv">₹'+e.amt.toLocaleString('en-IN')+'</span></div>'
+    +'<div><span class="r-badge '+bc+'">'+bi+' '+e.status+'</span></div>'
+    +'</div>';
+}
+
+function resetForm() {
+  ['sName','sBranch','pName','pPhone','feeAmt','txnRef'].forEach(function(id){ document.getElementById(id).value=''; });
+  document.getElementById('payDate').valueAsDate = new Date();
+  document.getElementById('payStatus').value = 'Paid';
+  document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+}
+
+// ── WHATSAPP — FIXED (no space in URL) ───────────────────────────────────────
+function sendWA() {
+  if (!lastEntry) return;
+  var e = lastEntry;
+  var si = e.status === 'Paid' ? '✅' : '⏳';
+
+  var msg = '🥋 *KiPower Taekwondo Academy*\n'
+    + '🧾 *Fees Receipt*\n'
+    + 'Receipt No: ' + e.rno + '\n\n'
+    + '👤 *Student:* ' + e.sName + '\n'
+    + '🏢 *Branch:* ' + e.sBranch + '\n'
+    + '👨‍👩‍👦 *Parent:* ' + e.pName + '\n\n'
+    + '📋 *Fees Type:* ' + e.feeType + '\n'
+    + '📅 *Date:* ' + e.dateStr + '\n'
+    + '💳 *Payment Method:* ' + e.mode
+    + (e.txnRef ? '\n🔖 *Ref No:* ' + e.txnRef : '') + '\n'
+    + '💰 *Amount: ₹' + e.amt.toLocaleString('en-IN') + '*\n\n'
+    + si + ' *Status: ' + e.status + '*\n\n'
+    + '_Thank you for your payment! 🙏_\n'
+    + '_KiPower Taekwondo Academy_';
+
+  // clean phone — digits only, no spaces anywhere in URL
+  var phone = e.pPhone.replace(/\D/g, '');
+  if (!phone) { alert('WhatsApp number is missing or invalid.'); return; }
+  var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
+}
+
+// ── EDIT / DELETE ─────────────────────────────────────────────────────────────
+function openEdit(idx) {
+  editIdx = idx;
+  var e = entries[idx];
+  document.getElementById('e_sName').value   = e.sName;
+  document.getElementById('e_sBranch').value = e.sBranch;
+  document.getElementById('e_pName').value   = e.pName;
+  document.getElementById('e_pPhone').value  = e.pPhone;
+  document.getElementById('e_feeType').value = e.feeType;
+  document.getElementById('e_amt').value     = e.amt;
+  document.getElementById('e_date').value    = e.rawDate;
+  document.getElementById('e_mode').value    = e.mode;
+  document.getElementById('e_status').value  = e.status;
+  document.getElementById('e_ref').value     = e.txnRef || '';
+  document.getElementById('editModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('editModal').classList.remove('open');
+  editIdx = -1;
+}
+function saveEdit() {
+  if (editIdx < 0) return;
+  var e = entries[editIdx];
+  e.sName   = document.getElementById('e_sName').value.trim();
+  e.sBranch = document.getElementById('e_sBranch').value.trim();
+  e.pName   = document.getElementById('e_pName').value.trim();
+  e.pPhone  = document.getElementById('e_pPhone').value.trim();
+  e.feeType = document.getElementById('e_feeType').value;
+  e.amt     = parseFloat(document.getElementById('e_amt').value) || 0;
+  e.rawDate = document.getElementById('e_date').value;
+  e.dateStr = new Date(e.rawDate).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  e.mode    = document.getElementById('e_mode').value;
+  e.status  = document.getElementById('e_status').value;
+  e.txnRef  = document.getElementById('e_ref').value.trim();
+  closeModal();
+  liveUpdate();
+}
+function delEntry(idx) {
+  if (!confirm('Delete this entry?')) return;
+  entries.splice(idx, 1);
+  liveUpdate();
+}
+
+// ── EXPORT ────────────────────────────────────────────────────────────────────
+function exportExcel() {
+  if (!entries.length) { alert('No entries to export.'); return; }
+  var data = entries.map(function(e,i){
+    return {
+      'Sr No': i+1, 'Receipt No': e.rno,
+      'Student Name': e.sName, 'Branch': e.sBranch,
+      "Parent's Name": e.pName, 'WhatsApp No': e.pPhone,
+      'Fees Type': e.feeType, 'Amount (₹)': e.amt,
+      'Payment Date': e.dateStr, 'Payment Method': e.mode,
+      'Status': e.status, 'Reference No': e.txnRef||''
+    };
+  });
+  var ws = XLSX.utils.json_to_sheet(data);
+  ws['!cols'] = [{wch:6},{wch:13},{wch:20},{wch:16},{wch:20},{wch:16},{wch:18},{wch:12},{wch:14},{wch:16},{wch:10},{wch:16}];
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'KiPower Fees');
+  XLSX.writeFile(wb, 'KiPower_Fees_' + new Date().toISOString().slice(0,10) + '.xlsx');
+}
+</script>
+</body>
+</html>
