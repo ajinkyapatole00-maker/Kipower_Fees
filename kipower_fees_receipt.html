@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-:root{--red:#D72B2B;--red-dark:#A51E1E;--red-light:#FDF0F0;--black:#0F0F0F;--gray:#6B6B6B;--gray-light:#F5F5F5;--border:#E3E3E3;--white:#FFFFFF;--green:#1A7A3C;--green-bg:#EAF6EE;--amber:#8A5A00;--amber-bg:#FFF8E6;}
+:root{--red:#D72B2B;--red-dark:#A51E1E;--red-light:#FDF0F0;--black:#0F0F0F;--gray:#6B6B6B;--gray-light:#F5F5F5;--border:#E3E3E3;--white:#FFFFFF;--green:#1A7A3C;--green-bg:#EAF6EE;--amber:#8A5A00;--amber-bg:#FEF3C7;}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'DM Sans',sans-serif;background:#EBEBEB;min-height:100vh;color:var(--black);}
 
@@ -21,14 +21,14 @@ body{font-family:'DM Sans',sans-serif;background:#EBEBEB;min-height:100vh;color:
 .login-sub{font-size:11px;color:var(--red);letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;}
 .login-body{padding:28px 32px;}
 .role-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
-.role-btn{padding:14px 10px;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;background:var(--white);color:var(--gray);text-align:center;transition:all .15s;}
+.role-btn{padding:14px 10px;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;background:var(--white);color:var(--gray);transition:all .2s;}
 .role-btn .r-icon{font-size:22px;display:block;margin-bottom:5px;}
 .role-btn.active{border-color:var(--red);background:var(--red-light);color:var(--red);}
 .lfield{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
 .lfield label{font-size:12px;font-weight:500;color:var(--gray);}
-.lfield input{font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;background:var(--gray-light);color:var(--black);outline:none;transition:border-color .15s;}
+.lfield input{font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;background:var(--gray-light);color:var(--black);outline:none;transition:border .2s;}
 .lfield input:focus{border-color:var(--red);background:var(--white);}
-.btn-login{width:100%;background:var(--red);color:white;border:none;border-radius:9px;padding:12px;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;margin-top:4px;transition:background .15s;}
+.btn-login{width:100%;background:var(--red);color:white;border:none;border-radius:9px;padding:12px;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;margin-top:4px;transition:background .2s;}
 .btn-login:hover{background:var(--red-dark);}
 .login-err{background:#FFF0F0;border:1px solid #FFBDBD;border-radius:8px;padding:9px 13px;font-size:13px;color:var(--red-dark);margin-bottom:12px;display:none;}
 
@@ -71,7 +71,7 @@ body{font-family:'DM Sans',sans-serif;background:#EBEBEB;min-height:100vh;color:
 .filter-bar{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;}
 .fgroup{display:flex;flex-direction:column;gap:4px;}
 .fgroup label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--gray);}
-.fgroup select,.fgroup input[type=date]{font-family:'DM Sans',sans-serif;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--gray-light);color:var(--black);outline:none;}
+.fgroup select,.fgroup input[type=date]{font-family:'DM Sans',sans-serif;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--gray-light);color:var(--black);}
 .fgroup select:focus,.fgroup input:focus{border-color:var(--red);}
 .btn-clear{background:none;border:1px solid var(--border);border-radius:8px;padding:7px 13px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--gray);cursor:pointer;}
 .btn-clear:hover{border-color:var(--red);color:var(--red);}
@@ -111,13 +111,13 @@ tbody td{padding:9px 13px;white-space:nowrap;}
 .field{display:flex;flex-direction:column;gap:4px;}
 .field label{font-size:12px;font-weight:500;color:var(--gray);}
 .req{color:var(--red);}
-.field input,.field select{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--black);background:var(--gray-light);border:1.5px solid transparent;border-radius:8px;padding:9px 11px;outline:none;transition:border-color .15s,background .15s;width:100%;}
+.field input,.field select{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--black);background:var(--gray-light);border:1.5px solid transparent;border-radius:8px;padding:9px 11px;outline:none;transition:all .2s;}
 .field input:focus,.field select:focus{border-color:var(--red);background:var(--white);}
 .chip-grp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
-.chip{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;background:var(--white);color:var(--gray);transition:all .15s;}
+.chip{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;background:var(--white);color:var(--gray);transition:all .2s;}
 .chip:hover{border-color:var(--red);color:var(--red);}
 .chip.active{background:var(--red-light);border-color:var(--red);color:var(--red);font-weight:500;}
-.btn-submit{width:100%;background:var(--red);color:white;border:none;border-radius:9px;padding:12px;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;margin-top:6px;transition:background .15s;}
+.btn-submit{width:100%;background:var(--red);color:white;border:none;border-radius:9px;padding:12px;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;margin-top:6px;transition:background .2s;}
 .btn-submit:hover{background:var(--red-dark);}
 .err-box{background:#FFF0F0;border:1px solid #FFBDBD;border-radius:8px;padding:9px 13px;font-size:13px;color:var(--red-dark);margin-bottom:10px;display:none;}
 .success-box{background:var(--green-bg);border:1px solid #86efac;border-radius:8px;padding:9px 13px;font-size:13px;color:var(--green);margin-bottom:10px;display:none;}
@@ -141,7 +141,7 @@ tbody td{padding:9px 13px;white-space:nowrap;}
 .r-badge.paid{background:var(--green-bg);color:var(--green);}
 .r-badge.pending{background:var(--amber-bg);color:var(--amber);}
 .r-empty{padding:36px 18px;text-align:center;color:var(--gray);font-size:13px;}
-.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#25D366;color:white;border:none;border-radius:9px;padding:11px;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;transition:background .15s;}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#25D366;color:white;border:none;border-radius:9px;padding:11px;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;}
 .btn-wa:hover{background:#1db954;}
 .btn-wa svg{width:17px;height:17px;fill:white;flex-shrink:0;}
 
@@ -184,7 +184,6 @@ tbody td{padding:9px 13px;white-space:nowrap;}
       <div class="lfield"><label>Password</label><input id="loginPass" type="password" placeholder="Enter password" /></div>
       <div class="login-err" id="loginErr">❌ Invalid username or password</div>
       <button class="btn-login" onclick="doLogin()">Login →</button>
-
     </div>
   </div>
 </div>
@@ -342,7 +341,7 @@ tbody td{padding:9px 13px;white-space:nowrap;}
             <div id="receiptBody"><div class="r-empty">📄<br><br>Fill the form and click<br>"Generate Receipt"</div></div>
           </div>
           <button class="btn-wa" id="waBtn" style="display:none" onclick="sendWA()">
-            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-1.529-.563-.274-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-1.529-.563-.274-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-1.529-.563-.274-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-1.529-.563-.274-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-1.529-.563-.274-.099-.471-.148-.67.15C5.37 17.138 5.8 17.287 6.074 17.387c.274.099 1.731.817 2.03.967.298.149.471.148.67-.15.197-.297.767-.966.94-1.164.173-.199.347-.223.644-.075.297.15 1.255.463 1.529.563.274.099.471.148.67-.15.197-.297.767-.966.94-1.164.173-.199.347-.223.644-.075.297.15 1.255.463 1.529.563.274.099.471.148.67-.15.197-.297.767-.966.94-1.164.173-.199.347-.223.644-.075.297.15 1.255.463 1.529.563.274.099.471.148.67-.15.197-.297.767-.966.94-1.164.173-.199.347-.223.644-.075.297.15 1.255.463 1.529.563.274.099.471.148.67-.15.197-.297.767-.966.94-1.164.173-.199.347-.223.644-.075.297.15 1.255.463 1.529.563.274.099.471.148.67-.15.197-.297.767-.966.94-1.164.173-.199.347-.223.644-.075.297.15 1.255.463 1.529.563.274.099.471.148.67-.15.197-.297.767-.966.94-1.164.173-.199.347-.223.644-.075.297.15 1.255.463 1.529.563.274.099.471.148.67-.15.197-.297-.105-1.066-.379-1.166zm-1.234 1.975c-1.028 1.498-2.382 2.223-3.957 2.223-2.607 0-4.73-2.123-4.73-4.73 0-1.294.532-2.53 1.5-3.498 1.028-1.028 2.382-1.66 3.957-1.66 2.607 0 4.73 2.123 4.73 4.73 0 1.294-.532 2.53-1.5 3.498z" fill="currentColor"/></svg>
             Send Receipt on WhatsApp
           </button>
         </div>
@@ -391,21 +390,20 @@ tbody td{padding:9px 13px;white-space:nowrap;}
 </div>
 
 <script>
-// ── SHARED STATE ─────────────────────────────────────────────────────────────
-// Single source of truth — both teacher and admin views read from here
+// ── SHARED STATE ──────────────────────────────────────────────────────
 var entries = [];
 var lastEntry = null;
 var editIdx = -1;
 var currentRole = null;
 var currentTab = 'dashboard';
 
-// ── CREDENTIALS ──────────────────────────────────────────────────────────────
+// ── CREDENTIALS ──────────────────────────────────────────────────────
 var USERS = {
   admin:   { pass: 'kipower@123', role: 'admin',   display: 'Admin' },
   teacher: { pass: 'teach@123',   role: 'teacher',  display: 'Teacher' }
 };
 
-// ── LOGIN ─────────────────────────────────────────────────────────────────────
+// ── LOGIN ───────────────────────────────────────────────────────────
 function setRole(r) {
   document.getElementById('roleAdmin').classList.toggle('active', r === 'admin');
   document.getElementById('roleTeacher').classList.toggle('active', r === 'teacher');
@@ -435,7 +433,6 @@ function doLogin() {
   if (role === 'admin') {
     document.getElementById('adminTabs').style.display = 'flex';
     document.getElementById('liveBadge').style.display = 'flex';
-    // Load all records from Google Sheet first, then show dashboard
     loadFromSheet(function() { showTab('dashboard'); });
   } else {
     document.getElementById('adminTabs').style.display = 'none';
@@ -453,7 +450,7 @@ function doLogout() {
 }
 document.getElementById('loginPass').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
 
-// ── TABS ──────────────────────────────────────────────────────────────────────
+// ── TABS ────────────────────────────────────────────────────────────
 function hideAllTabs() {
   ['tabDashboard','tabEntries','tabForm'].forEach(function(id){
     document.getElementById(id).style.display = 'none';
@@ -472,7 +469,7 @@ function showTab(t) {
   if (t === 'form')      { document.getElementById('payDate').valueAsDate = new Date(); }
 }
 
-// ── CHIPS ─────────────────────────────────────────────────────────────────────
+// ── CHIPS ───────────────────────────────────────────────────────────
 function selChip(el, gid) {
   document.querySelectorAll('#'+gid+' .chip').forEach(function(c){ c.classList.remove('active'); });
   el.classList.add('active');
@@ -482,7 +479,7 @@ function getChip(gid) {
   return a ? a.dataset.val : '';
 }
 
-// ── STATS (real-time) ─────────────────────────────────────────────────────────
+// ── STATS (real-time) ───────────────────────────────────────────────
 function renderStats() {
   var paid     = entries.filter(function(e){ return e.status === 'Paid'; });
   var pending  = entries.filter(function(e){ return e.status === 'Pending'; });
@@ -500,7 +497,6 @@ function renderStats() {
     statCard(false, 'Pending Amount',     '₹'+pendAmt.toLocaleString('en-IN'),   pending.length+' pending') +
     statCard(false, 'Total Entries',      entries.length, 'all records');
 
-  // flash green border on stat cards to show update
   document.querySelectorAll('.stat-card').forEach(function(c){
     c.classList.add('updated');
     setTimeout(function(){ c.classList.remove('updated'); }, 800);
@@ -510,7 +506,7 @@ function statCard(hl, label, val, sub) {
   return '<div class="stat-card'+(hl?' highlight':'')+'"><div class="stat-label">'+label+'</div><div class="stat-val">'+val+'</div><div class="stat-sub">'+sub+'</div></div>';
 }
 
-// ── FILTER ────────────────────────────────────────────────────────────────────
+// ── FILTER ───────────────────────────────────────────────────────────
 function applyFilter() {
   var ft  = document.getElementById('fType').value;
   var fm  = document.getElementById('fMode').value;
@@ -557,7 +553,7 @@ function updateBranchFilter() {
     branches.map(function(b){ return '<option'+(b===cur?' selected':'')+'>'+b+'</option>'; }).join('');
 }
 
-// ── TABLES ────────────────────────────────────────────────────────────────────
+// ── TABLES ───────────────────────────────────────────────────────────
 function renderDashTable(list) {
   document.getElementById('dashTcount').textContent = list.length + ' records';
   if (!list.length) {
@@ -592,7 +588,7 @@ function rowHTML(e, n, isAdmin, isNew) {
     +'<td>'+(e.txnRef||'—')+'</td>'+acts+'</tr>';
 }
 
-// ── SUBMIT ────────────────────────────────────────────────────────────────────
+// ── SUBMIT ───────────────────────────────────────────────────────────
 function showErr(msg) {
   var el = document.getElementById('errBox');
   el.textContent = '⚠ ' + msg;
@@ -606,10 +602,11 @@ function showSuccess(msg) {
   setTimeout(function(){ el.style.display='none'; }, 3000);
 }
 
-// ── GOOGLE SHEET API URL ──────────────────────────────────────────────────────
-var SHEET_URL = 'https://script.google.com/macros/s/AKfycby-XdzGm5tJ9cou-U3zZH6E2cdc2MzUqACw1-0aB1zG-_fZfikQOAeo7nev4EgSlobRVg/exec';
+// ── GOOGLE SHEET API URL ──────────────────────────────────────────────
+// 🔴 REPLACE THIS WITH YOUR GOOGLE APPS SCRIPT URL
+var SHEET_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_DEPLOYMENT_URL_HERE/usercontent';
 
-// ── LOAD ALL DATA FROM SHEET ON LOGIN ────────────────────────────────────────
+// ── LOAD ALL DATA FROM SHEET ON LOGIN ─────────────────────────────────
 var _loadCallback = null;
 
 window.kipowerReadCallback = function(res) {
@@ -617,10 +614,8 @@ window.kipowerReadCallback = function(res) {
   if (old) old.parentNode.removeChild(old);
 
   if (res && res.success && res.rows) {
-    // merge: keep locally added entries (not yet in sheet), add sheet rows
     var sheetRnos = res.rows.map(function(r){ return r.rno; });
     var localOnly = entries.filter(function(e){ return sheetRnos.indexOf(e.rno) < 0; });
-    // sheet rows come oldest first — reverse so newest is first
     var sheetRows = res.rows.reverse();
     entries = localOnly.concat(sheetRows);
     liveUpdate();
@@ -635,7 +630,6 @@ window.kipowerReadCallback = function(res) {
 function loadFromSheet(cb) {
   _loadCallback = cb || null;
 
-  // Show loading state
   document.getElementById('statsGrid').innerHTML =
     '<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--gray);font-size:14px;">⏳ Loading records from Google Sheet...</div>';
 
@@ -647,7 +641,6 @@ function loadFromSheet(cb) {
   el.src = SHEET_URL + '?action=read&callback=kipowerReadCallback&t=' + Date.now();
   document.body.appendChild(el);
 
-  // Fallback if no response in 8 seconds
   setTimeout(function() {
     if (typeof _loadCallback === 'function') {
       _loadCallback();
@@ -688,7 +681,6 @@ function submitEntry() {
     submittedBy: currentRole === 'admin' ? 'Admin' : 'Teacher'
   };
 
-  // ── 1. Local update instantly ──
   entries.unshift(entry);
   lastEntry = entry;
   liveUpdate();
@@ -696,8 +688,7 @@ function submitEntry() {
   document.getElementById('waBtn').style.display = 'flex';
   resetForm();
 
-  // ── 2. Save to Google Sheet ──
-  if (!SHEET_URL || SHEET_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+  if (!SHEET_URL || SHEET_URL === 'https://script.google.com/macros/s/YOUR_SCRIPT_DEPLOYMENT_URL_HERE/usercontent') {
     showSuccess('Receipt generated! (Google Sheet URL not set yet)');
     return;
   }
@@ -705,14 +696,10 @@ function submitEntry() {
   saveToSheet(entry);
 }
 
-// JSONP approach — injects a <script> tag which bypasses CORS completely.
-// Apps Script returns:  kipowerCallback({"success":true,...})
-// which the browser executes, calling our function below.
 var _jsonpTimer = null;
 
 window.kipowerCallback = function(res) {
   if (_jsonpTimer) clearTimeout(_jsonpTimer);
-  // clean up script tag
   var old = document.getElementById('_kp_jsonp');
   if (old) old.parentNode.removeChild(old);
   if (res && res.success) {
@@ -735,23 +722,21 @@ function saveToSheet(entry) {
     'feeType='     + encodeURIComponent(entry.feeType),
     'amt='         + encodeURIComponent(entry.amt),
     'dateStr='     + encodeURIComponent(entry.dateStr),
+    'rawDate='     + encodeURIComponent(entry.rawDate),
     'mode='        + encodeURIComponent(entry.mode),
     'status='      + encodeURIComponent(entry.status),
     'txnRef='      + encodeURIComponent(entry.txnRef || ''),
     'submittedBy=' + encodeURIComponent(entry.submittedBy)
   ].join('&');
 
-  // Remove old script tag if any
   var old = document.getElementById('_kp_jsonp');
   if (old) old.parentNode.removeChild(old);
 
-  // Inject new script tag — browser fetches URL, Apps Script returns JS
   var s = document.createElement('script');
   s.id  = '_kp_jsonp';
   s.src = SHEET_URL + '?' + params;
   document.body.appendChild(s);
 
-  // Timeout fallback if callback never fires (network issue)
   _jsonpTimer = setTimeout(function() {
     showSuccess('⚠ Could not confirm — check internet or Sheet URL.');
   }, 10000);
@@ -763,17 +748,14 @@ function showSaving() {
   el.style.display = 'block';
 }
 
-// Called every time entries changes — always refreshes admin data instantly
-// (works even when teacher submits — shared entries[] array is the source of truth)
 function liveUpdate() {
   updateBranchFilter();
-  // always update — admin may be on dashboard while teacher submits
   renderStats();
   applyFilter();
   renderAllTable();
 }
 
-// ── RECEIPT ───────────────────────────────────────────────────────────────────
+// ── RECEIPT ───────────────────────────────────────────────────────────
 function renderReceipt(e) {
   var bc = e.status==='Paid' ? 'paid' : 'pending';
   var bi = e.status==='Paid' ? '✓'   : '⏳';
@@ -800,7 +782,7 @@ function resetForm() {
   document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
 }
 
-// ── WHATSAPP — FIXED (no space in URL) ───────────────────────────────────────
+// ── WHATSAPP ──────────────────────────────────────────────────────────
 function sendWA() {
   if (!lastEntry) return;
   var e = lastEntry;
@@ -821,14 +803,13 @@ function sendWA() {
     + '_Thank you for your payment! 🙏_\n'
     + '_KiPower Taekwondo Academy_';
 
-  // clean phone — digits only, no spaces anywhere in URL
   var phone = e.pPhone.replace(/\D/g, '');
   if (!phone) { alert('WhatsApp number is missing or invalid.'); return; }
   var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
   window.open(url, '_blank');
 }
 
-// ── EDIT / DELETE ─────────────────────────────────────────────────────────────
+// ── EDIT / DELETE ─────────────────────────────────────────────────────
 function openEdit(idx) {
   editIdx = idx;
   var e = entries[idx];
@@ -871,7 +852,7 @@ function delEntry(idx) {
   liveUpdate();
 }
 
-// ── EXPORT ────────────────────────────────────────────────────────────────────
+// ── EXPORT ────────────────────────────────────────────────────────────
 function exportExcel() {
   if (!entries.length) { alert('No entries to export.'); return; }
   var data = entries.map(function(e,i){
